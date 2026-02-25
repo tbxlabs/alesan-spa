@@ -50,23 +50,41 @@
             height: 100%;
             background-color: rgba(0,0,0,0.95);
             animation: fadeIn 0.3s ease;
+            padding: 20px;
         }
         .modal.active { display: flex; align-items: center; justify-content: center; }
         .modal img {
-            max-width: 90%;
-            max-height: 90%;
+            max-width: 95%;
+            max-height: 95%;
             object-fit: contain;
             animation: zoomIn 0.3s ease;
         }
+        @media (min-width: 768px) {
+            .modal {
+                padding: 0;
+            }
+            .modal img {
+                max-width: 90%;
+                max-height: 90%;
+            }
+        }
         .modal-close {
             position: absolute;
-            top: 20px;
-            right: 40px;
+            top: 15px;
+            right: 25px;
             color: #D4AF37;
-            font-size: 40px;
+            font-size: 35px;
             font-weight: bold;
             cursor: pointer;
             transition: 0.3s;
+            z-index: 10000;
+        }
+        @media (min-width: 768px) {
+            .modal-close {
+                top: 20px;
+                right: 40px;
+                font-size: 40px;
+            }
         }
         .modal-close:hover { color: #fff; }
 
@@ -81,13 +99,19 @@
             right: 10px;
             background: rgba(212, 175, 55, 0.9);
             color: white;
-            padding: 8px 12px;
+            padding: 6px 10px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             animation: tapHint 2s infinite;
             pointer-events: none;
             z-index: 10;
+        }
+        @media (min-width: 768px) {
+            .tap-hint {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
         }
         .tap-hint.mobile-only {
             display: block;
@@ -118,35 +142,57 @@
             align-items: center;
             justify-content: center;
             animation: fadeOut 1s ease 6s forwards;
+            padding: 20px;
         }
         .inauguration-content {
             text-align: center;
             animation: scaleIn 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 90%;
         }
         .inauguration-logo {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 30px;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
             animation: logoGlow 2s ease-in-out infinite;
+        }
+        @media (min-width: 768px) {
+            .inauguration-logo {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 30px;
+            }
         }
         .inauguration-text {
             color: #D4AF37;
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            letter-spacing: 0.3em;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             animation: textReveal 1s ease 0.5s backwards;
+        }
+        @media (min-width: 768px) {
+            .inauguration-text {
+                font-size: 2.5rem;
+                letter-spacing: 0.3em;
+                margin-bottom: 20px;
+            }
         }
         .inauguration-subtitle {
             color: #E6E6E6;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.2rem;
+            font-size: 0.9rem;
             font-weight: 300;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.15em;
             opacity: 0.8;
             animation: textReveal 1s ease 1s backwards;
+        }
+        @media (min-width: 768px) {
+            .inauguration-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 0.2em;
+            }
         }
         .inauguration-sparkle {
             position: absolute;
@@ -209,13 +255,13 @@
     </div>
 
     <nav class="fixed w-full z-50 bg-silk-cream/90 dark:bg-nero/90 backdrop-blur-xl border-b border-nero/5 dark:border-soft-white/5 transition-colors duration-500">
-        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
-            <a href="#inicio" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
-                <img src="imgs/logo.png" alt="ALESAN Logo" class="h-12 w-12 object-contain">
-                <h1 class="font-serif text-2xl font-bold tracking-[0.3em] uppercase">ALESAN</h1>
+        <div class="container mx-auto px-4 md:px-6 py-4 md:py-5 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center gap-2 md:gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+                <img src="imgs/logo.png" alt="ALESAN Logo" class="h-10 w-10 md:h-12 md:w-12 object-contain">
+                <h1 class="font-serif text-lg md:text-2xl font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase">ALESAN</h1>
             </a>
             
-            <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 md:gap-8">
                 <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.2em] font-semibold opacity-70">
                     <a href="#inicio" class="hover:text-luxury-gold transition">Inicio</a>
                     <a href="#servicios" class="hover:text-luxury-gold transition">Servicios</a>
@@ -223,8 +269,8 @@
                 </div>
 
                 <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 border border-nero/10 dark:border-soft-white/10 rounded-full hover:border-luxury-gold transition-all">
-                    <i class="ph ph-sun-dim block dark:hidden text-xl text-nero"></i>
-                    <i class="ph ph-moon-stars hidden dark:block text-xl text-luxury-gold"></i>
+                    <i class="ph ph-sun-dim block dark:hidden text-lg md:text-xl text-nero"></i>
+                    <i class="ph ph-moon-stars hidden dark:block text-lg md:text-xl text-luxury-gold"></i>
                 </button>
             </div>
         </div>
@@ -238,56 +284,56 @@
             <div class="absolute inset-0 bg-gradient-to-t from-silk-cream dark:from-nero via-transparent to-transparent"></div>
         </div>
         
-        <div class="relative z-10 text-center px-4">
-            <span class="text-luxury-gold uppercase tracking-[0.5em] text-xs mb-6 block font-bold">ALESAN | BEAUTY & SPA</span>
-            <h2 class="font-serif text-5xl md:text-8xl leading-tight mb-8">
+        <div class="relative z-10 text-center px-4 md:px-6">
+            <span class="text-luxury-gold uppercase tracking-[0.3em] md:tracking-[0.5em] text-[10px] md:text-xs mb-4 md:mb-6 block font-bold">ALESAN | BEAUTY & SPA</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-8xl leading-tight mb-6 md:mb-8">
                 Renueva tu cuerpo, <br>
                 <span class="italic font-normal text-luxury-gold">calma tu mente.</span>
             </h2>
         </div>
     </section>
 
-    <section id="servicios" class="py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-20">
-                <h2 class="font-serif text-5xl mb-4">Servicios</h2>
+    <section id="servicios" class="py-16 md:py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-12 md:mb-20">
+                <h2 class="font-serif text-3xl md:text-5xl mb-4">Servicios</h2>
                 <div class="w-20 h-[1px] bg-luxury-gold mx-auto"></div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-12" id="servicesGrid">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12" id="servicesGrid">
                 <!-- Las imágenes se generan dinámicamente con JavaScript -->
             </div>
         </div>
     </section>
 
-    <section id="galeria" class="py-32 bg-silk-cream dark:bg-nero transition-colors duration-500">
-        <div class="container mx-auto px-6">
-            <div class="mb-16">
-                <span class="text-luxury-gold uppercase tracking-[0.4em] text-xs font-bold mb-4 block">Visual Experience</span>
-                <h2 class="font-serif text-5xl">Nuestro Espacio</h2>
+    <section id="galeria" class="py-16 md:py-32 bg-silk-cream dark:bg-nero transition-colors duration-500">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="mb-12 md:mb-16">
+                <span class="text-luxury-gold uppercase tracking-[0.3em] md:tracking-[0.4em] text-[10px] md:text-xs font-bold mb-3 md:mb-4 block">Visual Experience</span>
+                <h2 class="font-serif text-3xl md:text-5xl">Nuestro Espacio</h2>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="galleryGrid">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8" id="galleryGrid">
                 <!-- Las imágenes se generan dinámicamente con JavaScript -->
             </div>
 
             <!-- Videos -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12" id="videoGrid">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12" id="videoGrid">
                 <!-- Los videos se generan dinámicamente con JavaScript -->
             </div>
         </div>
     </section>
 
-    <section id="contacto" class="py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
-        <div class="container mx-auto px-6">
+    <section id="contacto" class="py-16 md:py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
+        <div class="container mx-auto px-4 md:px-6">
             <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h3 class="font-serif text-5xl mb-6 italic">Donde el tiempo se detiene...</h3>
-                    <p class="opacity-60 leading-relaxed text-lg">Visítanos en nuestra ubicación. Increíble experiencia garantizada.</p>
+                <div class="text-center mb-8 md:mb-12">
+                    <h3 class="font-serif text-3xl md:text-5xl mb-4 md:mb-6 italic">Donde el tiempo se detiene...</h3>
+                    <p class="opacity-60 leading-relaxed text-base md:text-lg px-4">Visítanos en nuestra ubicación. Increíble experiencia garantizada.</p>
                 </div>
 
                 <!-- Mapa -->
-                <div class="w-full h-96 md:h-[450px] border border-nero/10 dark:border-soft-white/10 overflow-hidden shadow-2xl rounded-lg mb-12">
+                <div class="w-full h-64 md:h-96 lg:h-[450px] border border-nero/10 dark:border-soft-white/10 overflow-hidden shadow-2xl rounded-lg mb-8 md:mb-12">
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1109.088543405955!2d-99.0439095754969!3d19.60596651930124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDM2JzIyLjMiTiA5OcKwMDInMzQuOCJX!5e1!3m2!1ses!2smx!4v1771980726008!5m2!1ses!2smx" 
                         width="100%" 
@@ -301,14 +347,14 @@
 
                 <!-- Redes Sociales -->
                 <div class="text-center">
-                    <p class="text-sm uppercase tracking-[0.3em] mb-6 opacity-60">Síguenos en Instagram</p>
-                    <p class="flex items-center justify-center gap-3 text-lg opacity-80 mb-8">
-                        <i class="ph ph-instagram-logo text-luxury-gold text-2xl"></i> 
-                        <span class="font-semibold">@alesan_spa_study</span>
+                    <p class="text-xs md:text-sm uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 opacity-60">Síguenos en Instagram</p>
+                    <p class="flex items-center justify-center gap-2 md:gap-3 text-base md:text-lg opacity-80 mb-6 md:mb-8">
+                        <i class="ph ph-instagram-logo text-luxury-gold text-xl md:text-2xl"></i> 
+                        <span class="font-semibold text-sm md:text-base">@alesan_spa_study</span>
                     </p>
                     <div class="flex justify-center gap-4">
-                        <a href="https://www.instagram.com/alesan_spa_study" target="_blank" class="w-16 h-16 border-2 border-nero/10 dark:border-soft-white/10 rounded-full flex items-center justify-center hover:border-luxury-gold hover:bg-luxury-gold/10 transition-all group">
-                            <i class="ph ph-instagram-logo text-3xl opacity-60 group-hover:opacity-100 group-hover:text-luxury-gold transition"></i>
+                        <a href="https://www.instagram.com/alesan_spa_study" target="_blank" class="w-14 h-14 md:w-16 md:h-16 border-2 border-nero/10 dark:border-soft-white/10 rounded-full flex items-center justify-center hover:border-luxury-gold hover:bg-luxury-gold/10 transition-all group">
+                            <i class="ph ph-instagram-logo text-2xl md:text-3xl opacity-60 group-hover:opacity-100 group-hover:text-luxury-gold transition"></i>
                         </a>
                     </div>
                 </div>
@@ -316,31 +362,31 @@
         </div>
     </section>
 
-    <section class="py-12 bg-silk-cream dark:bg-nero border-y border-nero/5 dark:border-soft-white/5">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full border border-luxury-gold flex items-center justify-center text-luxury-gold">
-                        <i class="ph ph-desktop text-2xl"></i>
+    <section class="py-8 md:py-12 bg-silk-cream dark:bg-nero border-y border-nero/5 dark:border-soft-white/5">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
+                <div class="flex items-center gap-3 md:gap-4 text-center md:text-left">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-luxury-gold flex items-center justify-center text-luxury-gold flex-shrink-0">
+                        <i class="ph ph-desktop text-xl md:text-2xl"></i>
                     </div>
                     <div>
-                        <p class="font-semibold text-sm">¿Deseas una presencia digital de este nivel?</p>
-                        <p class="opacity-40 text-xs">Ponte en contacto con el desarrollador.</p>
+                        <p class="font-semibold text-xs md:text-sm">¿Deseas una presencia digital de este nivel?</p>
+                        <p class="opacity-40 text-[10px] md:text-xs">Ponte en contacto con el desarrollador.</p>
                     </div>
                 </div>
                 <a href="https://tbxlabs.github.io/tbxlabs/"  
                    target="_blank" 
-                   class="px-8 py-3 border border-nero dark:border-soft-white text-nero dark:text-soft-white font-bold text-[10px] uppercase tracking-widest hover:bg-luxury-gold hover:text-soft-white hover:border-luxury-gold transition-all">
+                   class="px-6 md:px-8 py-2.5 md:py-3 border border-nero dark:border-soft-white text-nero dark:text-soft-white font-bold text-[9px] md:text-[10px] uppercase tracking-widest hover:bg-luxury-gold hover:text-soft-white hover:border-luxury-gold transition-all whitespace-nowrap">
                     Visitar Portafolio de TBX LABS
                 </a>
             </div>
         </div>
     </section>
 
-    <footer class="bg-silk-cream dark:bg-nero py-12 text-center transition-colors duration-500">
-        <div class="container mx-auto px-6">
-            <h1 class="font-serif text-2xl mb-4 tracking-[0.4em]">ALESAN</h1>
-            <p class="text-[9px] opacity-30 uppercase tracking-[0.5em]">© 2026 ALESAN | BEAUTY & SPA. Todos los derechos reservados.</p>
+    <footer class="bg-silk-cream dark:bg-nero py-8 md:py-12 text-center transition-colors duration-500">
+        <div class="container mx-auto px-4 md:px-6">
+            <h1 class="font-serif text-xl md:text-2xl mb-3 md:mb-4 tracking-[0.3em] md:tracking-[0.4em]">ALESAN</h1>
+            <p class="text-[8px] md:text-[9px] opacity-30 uppercase tracking-[0.4em] md:tracking-[0.5em]">© 2026 ALESAN | BEAUTY & SPA. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -367,7 +413,7 @@
                 div.innerHTML = `
                     <img src="${config.services.folder}/${config.services.name}${i}.jpg" 
                          alt="Servicio ${i}" 
-                         class="w-full h-80 object-cover group-hover:scale-110 transition-all duration-700"
+                         class="w-full h-64 md:h-80 object-cover group-hover:scale-110 transition-all duration-700"
                          onclick="openModal(this.src)">
                     <div class="tap-hint">Toca para ampliar</div>
                 `;
@@ -379,19 +425,20 @@
         function generateGallery() {
             const grid = document.getElementById('galleryGrid');
             const layouts = [
-                'md:col-span-2 md:row-span-2',
-                'h-64',
-                'h-64',
-                'md:col-span-2 h-80'
+                'md:col-span-2 md:row-span-2 h-64 md:h-auto',
+                'h-48 md:h-64',
+                'h-48 md:h-64',
+                'md:col-span-2 h-64 md:h-80'
             ];
             
             for (let i = 1; i <= config.context.count; i++) {
                 const div = document.createElement('div');
-                div.className = `overflow-hidden gallery-item ${layouts[i-1]} relative`;
+                div.className = `overflow-hidden gallery-item cursor-pointer ${layouts[i-1]} relative`;
                 div.innerHTML = `
                     <img src="${config.context.folder}/${config.context.name}${i}.jpg" 
                          alt="Espacio ${i}" 
-                         class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                         class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                         onclick="openModal(this.src)">
                     <div class="tap-hint mobile-only">Toca</div>
                 `;
                 grid.appendChild(div);
