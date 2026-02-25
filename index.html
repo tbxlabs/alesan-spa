@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALESAN | BEAUTY & SPA</title>
+    <link rel="icon" type="image/x-icon" href="imgs/favicon/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'nero': '#0A0A0A',
+                        'anthracite': '#141414',
+                        'luxury-gold': '#D4AF37',
+                        'silk-cream': '#EBE5DC',
+                        'sand-soft': '#DFD8CE',
+                        'soft-white': '#E6E6E6',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.6s ease, color 0.6s ease; }
+        .gallery-item { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-item:hover { transform: scale(1.03); }
+        html { scroll-behavior: smooth; }
+        
+        .dark::-webkit-scrollbar { width: 8px; }
+        .dark::-webkit-scrollbar-track { background: #0A0A0A; }
+        .dark::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        /* Modal para zoom de imágenes */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #D4AF37;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-close:hover { color: #fff; }
+
+        /* Animación de toque para móviles */
+        @keyframes tapHint {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .tap-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(212, 175, 55, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            animation: tapHint 2s infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .tap-hint.mobile-only {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            .tap-hint.mobile-only { display: none; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); }
+            to { transform: scale(1); }
+        }
+
+        /* Animación de inauguración */
+        .inauguration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A0A0A 0%, #141414 100%);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 1s ease 6s forwards;
+        }
+        .inauguration-content {
+            text-align: center;
+            animation: scaleIn 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .inauguration-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            animation: logoGlow 2s ease-in-out infinite;
+        }
+        .inauguration-text {
+            color: #D4AF37;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: textReveal 1s ease 0.5s backwards;
+        }
+        .inauguration-subtitle {
+            color: #E6E6E6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            opacity: 0.8;
+            animation: textReveal 1s ease 1s backwards;
+        }
+        .inauguration-sparkle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #D4AF37 0%, #FFD700 50%, #D4AF37 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8)); }
+        }
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes sparkleSpread {
+            0% { 
+                transform: translate(0, 0) scale(0); 
+                opacity: 0; 
+            }
+            20% { 
+                opacity: 1; 
+                transform: translate(var(--tx), var(--ty)) scale(1);
+            }
+            80% { 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0.5); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-silk-cream text-nero dark:bg-nero dark:text-soft-white">
+
+    <!-- Animación de Inauguración -->
+    <div class="inauguration-overlay" id="inaugurationOverlay">
+        <div class="inauguration-sparkle" id="sparkleContainer"></div>
+        <div class="inauguration-content">
+            <img src="imgs/logo.png" alt="ALESAN Logo" class="inauguration-logo">
+            <h1 class="inauguration-text">¡Recién Inagurado!</h1>
+            <p class="inauguration-subtitle">Bienvenidos a ALESAN Beauty & Spa</p>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-silk-cream/90 dark:bg-nero/90 backdrop-blur-xl border-b border-nero/5 dark:border-soft-white/5 transition-colors duration-500">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+                <img src="imgs/logo.png" alt="ALESAN Logo" class="h-12 w-12 object-contain">
+                <h1 class="font-serif text-2xl font-bold tracking-[0.3em] uppercase">ALESAN</h1>
+            </a>
+            
+            <div class="flex items-center gap-8">
+                <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.2em] font-semibold opacity-70">
+                    <a href="#inicio" class="hover:text-luxury-gold transition">Inicio</a>
+                    <a href="#servicios" class="hover:text-luxury-gold transition">Servicios</a>
+                    <a href="#galeria" class="hover:text-luxury-gold transition">Galería</a>
+                </div>
+
+                <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 border border-nero/10 dark:border-soft-white/10 rounded-full hover:border-luxury-gold transition-all">
+                    <i class="ph ph-sun-dim block dark:hidden text-xl text-nero"></i>
+                    <i class="ph ph-moon-stars hidden dark:block text-xl text-luxury-gold"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-60 dark:opacity-40">
+                <source src="videos/video2.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-silk-cream dark:from-nero via-transparent to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4">
+            <span class="text-luxury-gold uppercase tracking-[0.5em] text-xs mb-6 block font-bold">ALESAN | BEAUTY & SPA</span>
+            <h2 class="font-serif text-5xl md:text-8xl leading-tight mb-8">
+                Renueva tu cuerpo, <br>
+                <span class="italic font-normal text-luxury-gold">calma tu mente.</span>
+            </h2>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-5xl mb-4">Servicios</h2>
+                <div class="w-20 h-[1px] bg-luxury-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12" id="servicesGrid">
+                <!-- Las imágenes se generan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-32 bg-silk-cream dark:bg-nero transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <div class="mb-16">
+                <span class="text-luxury-gold uppercase tracking-[0.4em] text-xs font-bold mb-4 block">Visual Experience</span>
+                <h2 class="font-serif text-5xl">Nuestro Espacio</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="galleryGrid">
+                <!-- Las imágenes se generan dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Videos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12" id="videoGrid">
+                <!-- Los videos se generan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-32 bg-sand-soft dark:bg-anthracite transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h3 class="font-serif text-5xl mb-6 italic">Donde el tiempo se detiene...</h3>
+                    <p class="opacity-60 leading-relaxed text-lg">Visítanos en nuestra ubicación. Increíble experiencia garantizada.</p>
+                </div>
+
+                <!-- Mapa -->
+                <div class="w-full h-96 md:h-[450px] border border-nero/10 dark:border-soft-white/10 overflow-hidden shadow-2xl rounded-lg mb-12">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1109.088543405955!2d-99.0439095754969!3d19.60596651930124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDM2JzIyLjMiTiA5OcKwMDInMzQuOCJX!5e1!3m2!1ses!2smx!4v1771980726008!5m2!1ses!2smx" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="text-center">
+                    <p class="text-sm uppercase tracking-[0.3em] mb-6 opacity-60">Síguenos en Instagram</p>
+                    <p class="flex items-center justify-center gap-3 text-lg opacity-80 mb-8">
+                        <i class="ph ph-instagram-logo text-luxury-gold text-2xl"></i> 
+                        <span class="font-semibold">@alesan_spa_study</span>
+                    </p>
+                    <div class="flex justify-center gap-4">
+                        <a href="https://www.instagram.com/alesan_spa_study" target="_blank" class="w-16 h-16 border-2 border-nero/10 dark:border-soft-white/10 rounded-full flex items-center justify-center hover:border-luxury-gold hover:bg-luxury-gold/10 transition-all group">
+                            <i class="ph ph-instagram-logo text-3xl opacity-60 group-hover:opacity-100 group-hover:text-luxury-gold transition"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-silk-cream dark:bg-nero border-y border-nero/5 dark:border-soft-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full border border-luxury-gold flex items-center justify-center text-luxury-gold">
+                        <i class="ph ph-desktop text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">¿Deseas una presencia digital de este nivel?</p>
+                        <p class="opacity-40 text-xs">Ponte en contacto con el desarrollador.</p>
+                    </div>
+                </div>
+                <a href="https://tbxlabs.github.io/tbxlabs/"  
+                   target="_blank" 
+                   class="px-8 py-3 border border-nero dark:border-soft-white text-nero dark:text-soft-white font-bold text-[10px] uppercase tracking-widest hover:bg-luxury-gold hover:text-soft-white hover:border-luxury-gold transition-all">
+                    Visitar Portafolio de TBX LABS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-silk-cream dark:bg-nero py-12 text-center transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <h1 class="font-serif text-2xl mb-4 tracking-[0.4em]">ALESAN</h1>
+            <p class="text-[9px] opacity-30 uppercase tracking-[0.5em]">© 2026 ALESAN | BEAUTY & SPA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para zoom de imágenes -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Imagen ampliada">
+    </div>
+
+    <script>
+        // Configuración de imágenes y videos
+        const config = {
+            services: { count: 5, folder: 'imgs/services', name: 'services' },
+            context: { count: 5, folder: 'imgs/context', name: 'context' },
+            videos: { count: 2, folder: 'videos', name: 'video' }
+        };
+
+        // Generar imágenes de servicios (sin efecto grayscale, con zoom)
+        function generateServices() {
+            const grid = document.getElementById('servicesGrid');
+            for (let i = 1; i <= config.services.count; i++) {
+                const div = document.createElement('div');
+                div.className = 'overflow-hidden cursor-pointer group relative';
+                div.innerHTML = `
+                    <img src="${config.services.folder}/${config.services.name}${i}.jpg" 
+                         alt="Servicio ${i}" 
+                         class="w-full h-80 object-cover group-hover:scale-110 transition-all duration-700"
+                         onclick="openModal(this.src)">
+                    <div class="tap-hint">Toca para ampliar</div>
+                `;
+                grid.appendChild(div);
+            }
+        }
+
+        // Generar galería de contexto con hint para móviles
+        function generateGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const layouts = [
+                'md:col-span-2 md:row-span-2',
+                'h-64',
+                'h-64',
+                'md:col-span-2 h-80'
+            ];
+            
+            for (let i = 1; i <= config.context.count; i++) {
+                const div = document.createElement('div');
+                div.className = `overflow-hidden gallery-item ${layouts[i-1]} relative`;
+                div.innerHTML = `
+                    <img src="${config.context.folder}/${config.context.name}${i}.jpg" 
+                         alt="Espacio ${i}" 
+                         class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="tap-hint mobile-only">Toca</div>
+                `;
+                grid.appendChild(div);
+            }
+        }
+
+        // Generar videos
+        function generateVideos() {
+            const grid = document.getElementById('videoGrid');
+            for (let i = 1; i <= config.videos.count; i++) {
+                const div = document.createElement('div');
+                div.className = 'overflow-hidden gallery-item';
+                div.innerHTML = `
+                    <video controls class="w-full h-auto rounded-lg shadow-xl">
+                        <source src="${config.videos.folder}/${config.videos.name}${i}.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                `;
+                grid.appendChild(div);
+            }
+        }
+
+        // Modal para zoom
+        function openModal(src) {
+            document.getElementById('imageModal').classList.add('active');
+            document.getElementById('modalImage').src = src;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera de la imagen
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Inicializar al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            generateServices();
+            generateGallery();
+            generateVideos();
+            initInauguration();
+        });
+
+        // Animación de inauguración con partículas
+        function initInauguration() {
+            const container = document.getElementById('sparkleContainer');
+            const overlay = document.getElementById('inaugurationOverlay');
+            
+            // Crear partículas que se esparcen desde el centro
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                // Posición inicial en el centro
+                sparkle.style.left = '50%';
+                sparkle.style.top = '50%';
+                
+                // Calcular dirección aleatoria para esparcirse
+                const angle = (Math.PI * 2 * i) / 50 + Math.random() * 0.5;
+                const distance = 200 + Math.random() * 400;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                sparkle.style.animation = `sparkleSpread ${2 + Math.random() * 2}s ease-out ${Math.random() * 0.5}s infinite`;
+                
+                container.appendChild(sparkle);
+            }
+            
+            // Remover overlay después de la animación (ahora 7 segundos)
+            setTimeout(() => {
+                overlay.remove();
+            }, 6000);
+        }
+    </script>
+
+</body>
+</html>
